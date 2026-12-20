@@ -1,36 +1,38 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Request, Response } from "express";
+import { z } from "zod";
 import { createTransactionSchema } from "./transaction.schema.ts";
 import { transactionService } from "./transaction.service.ts";
 
-export const getTransactions = (_req: Request, res: Response) => {
-  res.status(200).json(transactionService.getAllTransactions());
+export const getTransactions = async (
+  _req: Request,
+  res: Response
+) => {
+  const transactions =
+    await transactionService.getAllTransactions();
+
+  res.status(200).json(transactions);
 };
 
-export const createTransaction = (
+export const createTransaction = async (
   req: Request,
-  res: Response,
-  next: NextFunction
+  res: Response
 ) => {
-  try {
-    const input = createTransactionSchema.parse(req.body);
-    const transaction = transactionService.createTransaction(input);
+  const input = createTransactionSchema.parse(req.body);
 
-    res.status(201).json(transaction);
-  } catch (error) {
-    next(error);
-  }
+  const transaction =
+    await transactionService.createTransaction(input);
+
+  res.status(201).json(transaction);
 };
 
-export const getTransactionById = (
+export const getTransactionById = async (
   req: Request<{ id: string }>,
-  res: Response,
-  next: NextFunction
+  res: Response
 ) => {
-  try {
-    const transaction = transactionService.getTransactionById(req.params.id);
+  const id = z.uuid().parse(req.params.id);
 
-    res.status(200).json(transaction);
-  } catch (error) {
-    next(error);
-  }
+  const transaction =
+    await transactionService.getTransactionById(id);
+
+  res.status(200).json(transaction);
 };
