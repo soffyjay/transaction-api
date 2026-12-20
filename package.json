@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node --test",
     "dev": "nodemon --watch src --watch tsconfig.json --ext ts,json --exec \"npm run build && npm start\"",
     "build": "tsc",
     "start": "node dist/server.js",
@@ -15,12 +15,15 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "nodemon": "^3.1.14",
     "typescript": "^7.0.2"
   }

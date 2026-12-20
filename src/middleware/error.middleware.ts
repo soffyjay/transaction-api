@@ -8,6 +8,11 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, nex
     return next(error);
   }
 
+  if (error instanceof URIError && "status" in error && error.status === 400) {
+    res.status(400).json({ message: "Invalid URL encoding" });
+    return;
+  }
+
   if (error instanceof ZodError) {
     res.status(400).json({ message: "Invalid transaction input", issues: error.issues });
     return;

@@ -23,7 +23,10 @@ export const transactionService = {
 
     const transaction: Transaction = {
       id: randomUUID(),
-      ...input,
+      senderId: input.senderId,
+      recipientId: input.recipientId,
+      amount: input.amount,
+      currency: input.currency,
       status: "pending",
       createdAt: now,
       updatedAt: now,

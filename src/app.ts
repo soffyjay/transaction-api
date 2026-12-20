@@ -20,6 +20,9 @@ app.get("/users", (_req, res) => {
 });
 
 app.use("/api/transactions", transactionRoutes);
+app.use("/api", (_req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
 app.use(errorHandler);
 
 export default app;
